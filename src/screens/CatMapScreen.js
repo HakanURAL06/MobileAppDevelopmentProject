@@ -284,7 +284,7 @@ export default function CatMapScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  contentContainer: { padding: 18, paddingBottom: 40 },
+  contentContainer: { padding: 18, paddingBottom: 110 },
   header: { marginBottom: 12 },
   headerTitle: { fontSize: 24, fontWeight: '800', color: Colors.text },
   headerSub: { fontSize: 13, color: Colors.textSecondary, marginTop: 2 },

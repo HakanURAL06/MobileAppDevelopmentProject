@@ -1467,7 +1467,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     padding: 18,
-    paddingBottom: 40,
+    paddingBottom: 80,
   },
   notFoundContainer: {
     flex: 1,

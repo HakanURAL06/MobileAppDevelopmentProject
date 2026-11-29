@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     paddingHorizontal: 20,
     paddingTop: 24,
-    paddingBottom: 40,
+    paddingBottom: 110,
     alignItems: 'center',
   },
   welcomeSection: {

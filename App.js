@@ -30,12 +30,18 @@ const Stack = createNativeStackNavigator();
 /**
  * Sol Üst Geri Dön Butonu (Global Back Button)
  * Kullanıcı nerede olursa olsun bastığında bir önceki bulunduğu sayfaya döner.
+ * Web ve mobil tarayıcılarda geçmiş olmasa dahi her zaman ana sekmelere güvenle döner.
  */
 function HeaderBackButton({ navigation }) {
-  const canGoBack = navigation && navigation.canGoBack ? navigation.canGoBack() : false;
   const isDark = useCatStore((state) => state.theme === 'dark');
 
-  if (!canGoBack) return null;
+  const handleBack = () => {
+    if (navigation && navigation.canGoBack && navigation.canGoBack()) {
+      navigation.goBack();
+    } else if (navigation && navigation.navigate) {
+      navigation.navigate('MainTabs');
+    }
+  };
 
   return (
     <TouchableOpacity
@@ -43,7 +49,7 @@ function HeaderBackButton({ navigation }) {
         styles.globalBackBtn,
         { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.22)' },
       ]}
-      onPress={() => navigation.goBack()}
+      onPress={handleBack}
       activeOpacity={0.7}
       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
     >
@@ -123,11 +129,18 @@ function BottomTabs() {
   const t = getTranslation(language);
   const insets = useSafeAreaInsets();
 
-  const bottomPadding = Math.max(insets.bottom, Platform.OS === 'ios' ? 16 : 10);
+  const isWeb = Platform.OS === 'web';
+  // Web üzerinde Safari ve Chrome mobil alt arama çubuğunun menüyü örtmesini engelleyen güvenlik payı
+  const webBottomPadding = 26;
+  const nativeBottomPadding = Math.max(insets.bottom, Platform.OS === 'ios' ? 16 : 10);
+  const bottomPadding = isWeb
+    ? Math.max(insets.bottom || 0, webBottomPadding)
+    : nativeBottomPadding;
+  const tabHeight = 60 + bottomPadding;
 
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
+      screenOptions={({ route, navigation }) => ({
         headerShown: true,
         headerStyle: {
           backgroundColor: isDark ? colors.card : Colors.primary,
@@ -146,6 +159,22 @@ function BottomTabs() {
         headerLeftContainerStyle: {
           paddingLeft: 6,
         },
+        headerLeft: () => {
+          if (route.name === 'Home') return null;
+          return (
+            <TouchableOpacity
+              style={[
+                styles.globalBackBtn,
+                { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.22)' },
+              ]}
+              onPress={() => navigation.navigate('Home')}
+              activeOpacity={0.7}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            >
+              <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
+            </TouchableOpacity>
+          );
+        },
         headerRight: () => <HeaderPreferencesButtons />,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: isDark ? colors.textMuted : Colors.textMuted,
@@ -155,13 +184,14 @@ function BottomTabs() {
           borderTopColor: isDark ? colors.cardBorder : '#F5ECE6',
           paddingBottom: bottomPadding,
           paddingTop: 8,
-          paddingHorizontal: 10,
-          height: 58 + bottomPadding,
+          paddingHorizontal: 8,
+          height: tabHeight,
           shadowColor: '#000000',
           shadowOffset: { width: 0, height: -4 },
-          shadowOpacity: isDark ? 0.2 : 0.05,
+          shadowOpacity: isDark ? 0.25 : 0.08,
           shadowRadius: 10,
-          elevation: 6,
+          elevation: 8,
+          zIndex: 999,
         },
         tabBarItemStyle: {
           paddingVertical: 2,
