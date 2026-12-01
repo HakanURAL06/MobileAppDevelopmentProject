@@ -11,6 +11,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import CatListScreen from './src/screens/CatListScreen';
 import DogListScreen from './src/screens/DogListScreen';
 import CatMapScreen from './src/screens/CatMapScreen';
+import FullScreenMapScreen from './src/screens/FullScreenMapScreen';
 import AddCatScreen from './src/screens/AddCatScreen';
 import AddDogScreen from './src/screens/AddDogScreen';
 import CatDetailScreen from './src/screens/CatDetailScreen';
@@ -370,6 +371,16 @@ export default function App() {
                 backgroundColor: isDark ? colors.card : '#059669',
               },
             })}
+          />
+
+          {/* Tam Ekran Harita Görünümü */}
+          <Stack.Screen
+            name="FullScreenMap"
+            component={FullScreenMapScreen}
+            options={{
+              headerShown: false,
+              animation: 'fade',
+            }}
           />
         </Stack.Navigator>
       </NavigationContainer>

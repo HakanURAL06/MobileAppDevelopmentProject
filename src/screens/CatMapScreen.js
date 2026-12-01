@@ -169,6 +169,12 @@ export default function CatMapScreen({ navigation }) {
               vetName: v.name,
             })
           }
+          onExpand={() =>
+            navigation.navigate('FullScreenMap', {
+              initialFilter: speciesFilter,
+              location,
+            })
+          }
         />
       </View>
 

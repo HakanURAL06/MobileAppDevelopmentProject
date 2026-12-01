@@ -91,7 +91,7 @@ export default function ProjectDisclaimerModal({ visible, onClose }) {
                   {isEn ? 'Technology Stack:' : 'Teknoloji Yığını:'}
                 </Text>
                 <Text style={[styles.infoValue, { color: colors.text }]}>
-                  React Native • Expo SDK 57 • Zustand • EAS Update
+                  React Native 0.88 • Expo SDK 58 • Zustand • EAS Hosting & Update
                 </Text>
               </View>
             </View>
