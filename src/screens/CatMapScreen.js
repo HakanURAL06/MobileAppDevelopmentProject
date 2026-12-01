@@ -176,6 +176,29 @@ export default function CatMapScreen({ navigation }) {
             })
           }
         />
+
+        <TouchableOpacity
+          style={[
+            styles.expandMapBarBtn,
+            {
+              backgroundColor: isDark ? '#2D201A' : '#FFF2EC',
+              borderColor: isDark ? '#5C3D2E' : '#FFD9CB',
+            },
+          ]}
+          activeOpacity={0.8}
+          onPress={() =>
+            navigation.navigate('FullScreenMap', {
+              initialFilter: speciesFilter,
+              location,
+            })
+          }
+        >
+          <Ionicons name="expand-outline" size={16} color={colors.primary} />
+          <Text style={[styles.expandMapBarText, { color: colors.primary }]}>
+            {language === 'en' ? 'Open Full-Screen Map' : 'Haritayı Tam Ekran Büyüt'}
+          </Text>
+          <Ionicons name="chevron-forward" size={15} color={colors.primary} />
+        </TouchableOpacity>
       </View>
 
       {/* Bölgelere Göre Hayvanlar */}
@@ -343,6 +366,21 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 12,
     elevation: 3,
+  },
+  expandMapBarBtn: {
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    borderWidth: 1.5,
+  },
+  expandMapBarText: {
+    fontSize: 13,
+    fontWeight: '800',
   },
   sectionTitle: { fontSize: 17, fontWeight: '800', color: Colors.text, marginBottom: 12 },
   groupCard: {

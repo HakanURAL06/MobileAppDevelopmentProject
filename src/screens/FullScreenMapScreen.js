@@ -255,7 +255,7 @@ export default function FullScreenMapScreen({ navigation, route }) {
           </TouchableOpacity>
         </View>
 
-        <View style={styles.floatingFilterWrap}>{filterChips}</View>
+        <View style={styles.floatingFilterWrap} pointerEvents="box-none">{filterChips}</View>
       </View>
 
       {/* Alt Yüzen Bilgi Etiketi ve Tüm Pinlere Odaklanma Butonu */}

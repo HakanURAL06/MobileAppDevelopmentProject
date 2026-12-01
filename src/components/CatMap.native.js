@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import MapView, { Marker, Callout } from 'react-native-maps';
 import { Ionicons } from '@expo/vector-icons';
+import { Colors } from '../theme/colors';
 import useAppTheme from '../theme/useAppTheme';
 
 export default function CatMap({
@@ -85,10 +86,15 @@ export default function CatMap({
         showsUserLocation={true}
         showsCompass={fullScreen}
         showsMyLocationButton={false}
-        scrollEnabled={!isPreviewExpandable}
-        zoomEnabled={!isPreviewExpandable}
-        rotateEnabled={!isPreviewExpandable}
-        pitchEnabled={!isPreviewExpandable}
+        scrollEnabled={true}
+        zoomEnabled={true}
+        rotateEnabled={true}
+        pitchEnabled={true}
+        onPress={(e) => {
+          if (isPreviewExpandable && e?.nativeEvent?.action !== 'marker-press') {
+            onExpand();
+          }
+        }}
       >
         {list.map((animal) => {
           const lat = animal.location?.latitude || 40.988;
@@ -145,21 +151,20 @@ export default function CatMap({
         })}
       </MapView>
 
-      {/* Küçük harita önizlemesinde dokununca tam ekrana büyütme katmanı */}
+      {/* Sağ üstte yüksek kontrastlı, haritayı kaydırmayı engellemeyen Tam Ekran butonu */}
       {isPreviewExpandable ? (
         <TouchableOpacity
-          style={styles.expandOverlay}
-          activeOpacity={0.85}
+          style={styles.expandCornerBtn}
+          activeOpacity={0.8}
           onPress={onExpand}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           accessibilityRole="button"
           accessibilityLabel={isEn ? 'Open full screen map' : 'Haritayı tam ekran aç'}
         >
-          <View style={styles.expandBadge}>
-            <Ionicons name="expand-outline" size={14} color="#FFFFFF" />
-            <Text style={styles.expandBadgeText}>
-              {isEn ? 'Full Screen' : 'Tam Ekran'}
-            </Text>
-          </View>
+          <Ionicons name="expand" size={15} color={Colors.primary} />
+          <Text style={styles.expandCornerText}>
+            {isEn ? 'Full Screen' : 'Tam Ekran'}
+          </Text>
         </TouchableOpacity>
       ) : null}
     </View>
@@ -189,29 +194,30 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  expandOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'flex-end',
-    alignItems: 'flex-end',
-    padding: 10,
-    zIndex: 10,
-    elevation: 10,
-  },
-  expandBadge: {
+  expandCornerBtn: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: 'rgba(15, 23, 42, 0.78)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.22)',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#FFD9CB',
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.28,
+    shadowRadius: 6,
+    elevation: 8,
+    zIndex: 20,
   },
-  expandBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
+  expandCornerText: {
+    color: '#1F2937',
+    fontSize: 12,
+    fontWeight: '800',
   },
   customMarker: {
     backgroundColor: '#FFFFFF',
