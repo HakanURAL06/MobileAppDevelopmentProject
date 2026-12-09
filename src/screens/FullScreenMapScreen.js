@@ -197,14 +197,44 @@ export default function FullScreenMapScreen({ navigation, route }) {
           {filterChips}
         </View>
 
-        <CatMap
-          animals={allAnimals}
-          vets={vets}
-          location={initialLocation}
-          onSelectCat={handleSelectAnimal}
-          onSelectVet={handleSelectVet}
-          fullScreen={true}
-        />
+        <View style={styles.webMapArea}>
+          <CatMap
+            animals={allAnimals}
+            vets={vets}
+            location={initialLocation}
+            onSelectCat={handleSelectAnimal}
+            onSelectVet={handleSelectVet}
+            fullScreen={true}
+            recenterTrigger={recenterTrigger}
+          />
+
+          <View style={[styles.floatingBottomWrap, { bottom: 32, zIndex: 1000 }]} pointerEvents="box-none">
+            <View
+              style={[
+                styles.legendPill,
+                { backgroundColor: surfaceBg, borderColor: surfaceBorder },
+              ]}
+            >
+              <Text style={[styles.legendText, { color: colors.textSecondary }]}>
+                🐱 {t.homeStatCats}  •  🐶 {t.homeStatDogs}  •  🩺 {isEn ? 'Clinics' : 'Klinik'}
+              </Text>
+            </View>
+
+            <TouchableOpacity
+              style={[
+                styles.recenterBtn,
+                { backgroundColor: surfaceBg, borderColor: surfaceBorder },
+              ]}
+              onPress={() => setRecenterTrigger((prev) => prev + 1)}
+              activeOpacity={0.8}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityRole="button"
+              accessibilityLabel={isEn ? 'Fit all pins' : 'Tüm pinleri ortala'}
+            >
+              <Ionicons name="locate-outline" size={22} color={colors.primary} />
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
     );
   }
@@ -456,5 +486,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderBottomWidth: 1,
+  },
+  webMapArea: {
+    flex: 1,
+    minHeight: 0,
+    position: 'relative',
   },
 });
