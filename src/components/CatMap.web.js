@@ -6,9 +6,8 @@ import 'leaflet/dist/leaflet.css';
 import { Colors } from '../theme/colors';
 import useAppTheme from '../theme/useAppTheme';
 
-const LIGHT_TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const DARK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const TILE_ATTRIBUTION = '&copy; OpenStreetMap &copy; CARTO';
+const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTRIBUTION = '&copy; OpenStreetMap contributors';
 
 function escapeHtml(value = '') {
   return String(value)
@@ -85,6 +84,16 @@ function ensureCustomLeafletStyles() {
     }
     .sat-popup-btn:hover {
       opacity: 0.9;
+    }
+    .sat-map-dark .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
+    .sat-map-dark .leaflet-control-attribution {
+      background: rgba(15, 23, 42, 0.78) !important;
+      color: #cbd5e1 !important;
+    }
+    .sat-map-dark .leaflet-control-attribution a {
+      color: #93c5fd !important;
     }
   `;
   document.head.appendChild(style);
@@ -164,10 +173,9 @@ export default function CatMap({
       scrollWheelZoom: fullScreen,
     });
 
-    const tileLayer = L.tileLayer(isDark ? DARK_TILE_URL : LIGHT_TILE_URL, {
+    const tileLayer = L.tileLayer(OSM_TILE_URL, {
       attribution: TILE_ATTRIBUTION,
       maxZoom: 19,
-      subdomains: 'abcd',
     }).addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
@@ -175,6 +183,12 @@ export default function CatMap({
     mapRef.current = map;
     tileLayerRef.current = tileLayer;
     markersLayerRef.current = markersLayer;
+
+    if (isDark) {
+      el.classList.add('sat-map-dark');
+    } else {
+      el.classList.remove('sat-map-dark');
+    }
 
     // Tab geçişleri ve tam ekran dönüşümleri için boyut yenileme
     const timers = [
@@ -203,22 +217,16 @@ export default function CatMap({
     };
   }, [fullScreen]);
 
-  // 2. Tema değiştiğinde harita katmanını (Açık / Koyu) güncelle
+  // 2. Tema değiştiğinde harita görünümünü (Açık / Koyu) CSS filtresiyle güncelle
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
+    const el = containerRef.current;
+    if (!el) return;
 
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
+    if (isDark) {
+      el.classList.add('sat-map-dark');
+    } else {
+      el.classList.remove('sat-map-dark');
     }
-
-    const nextTile = L.tileLayer(isDark ? DARK_TILE_URL : LIGHT_TILE_URL, {
-      attribution: TILE_ATTRIBUTION,
-      maxZoom: 19,
-      subdomains: 'abcd',
-    }).addTo(map);
-
-    tileLayerRef.current = nextTile;
   }, [isDark]);
 
   // 3. Hayvan ve veteriner pinlerini çiz
